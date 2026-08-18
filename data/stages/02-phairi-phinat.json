@@ -1,0 +1,13 @@
+{
+  "stageId": 2,
+  "slug": "phairi-phinat",
+  "landmarkSign": {
+    "title": "ป้อมไพรีพินาศ",
+    "subtitle": "โบราณสถานสำคัญ · รัชกาลที่ 3",
+    "style": "large-laterite-stone",
+    "visibleFromDistance": true,
+    "mobileOptimized": true,
+    "orientation": "front-facing-player",
+    "rotationOffsetDegrees": 180
+  }
+}

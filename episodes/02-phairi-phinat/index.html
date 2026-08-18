@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#75c5ef">
+  <title>จันท์ผ่านกาล — ด่าน 1 ป้อมไพรีพินาศ</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <canvas id="gameCanvas" tabindex="0"></canvas>
+<div id="mobileLaunchGate" class="mobile-launch-gate hidden">
+  <div class="mobile-launch-card">
+    <div class="mobile-launch-icon">📱</div>
+    <h2>เล่นเกมบนมือถือ</h2>
+    <p>กดปุ่มด้านล่างเพื่อเข้าโหมดเต็มจอแนวนอน</p>
+    <button id="mobileLaunchButton" class="mobile-launch-button">▶ เล่นแบบเต็มจอแนวนอน</button>
+    <small>หากเครื่องไม่หมุนอัตโนมัติ ให้หมุนมือถือเป็นแนวนอนหลังจากกดปุ่ม</small>
+  </div>
+</div>
+
+
+  <div id="loading" class="overlay">
+    <div class="loading-card">
+      <div class="crest">๑</div>
+      <div class="kicker">จันท์ผ่านกาล</div>
+      <h1>ด่านที่ 1 — ป้อมไพรีพินาศ</h1>
+      <p>กำลังเตรียมพื้นที่สำรวจ...</p>
+      <div class="loading-bar"><span></span></div>
+    </div>
+  </div>
+
+  <section id="intro" class="overlay hidden">
+    <div class="intro-card">
+      <div class="kicker">รัชกาลที่ 3</div>
+      <h1>ป้อมไพรีพินาศ</h1>
+      <p>รับบทเป็นนักเรียนผู้สำรวจ เดินทางไปพบครูประจำด่าน ศึกษาประตูค่ายและปืนใหญ่ แล้วตอบคำถามเพื่อบันทึกความรู้</p>
+      <div class="control-hints">
+        <span><b>WASD</b> เดิน</span>
+        <span><b>Shift</b> วิ่ง</span>
+        <span><b>ลากเมาส์</b> หมุนกล้อง</span>
+        <span><b>E</b> โต้ตอบ</span>
+      </div>
+      <button id="enterGame" class="gold-button">เข้าสู่ด่าน</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <section class="mission-card">
+      <div class="mission-kicker">ภารกิจปัจจุบัน</div>
+      <div id="missionText">เดินไปพูดคุยกับครูประจำด่าน</div>
+      <div class="mission-progress"><span id="missionBar"></span></div>
+    </section>
+
+    <section class="player-card">
+      <div class="avatar">นร.</div>
+      <div>
+        <b id="playerName">นักสำรวจ</b>
+        <small id="playerRoom">ม.3</small>
+      </div>
+    </section>
+
+    <section class="score-card">⭐ <b id="score">0</b></section>
+
+    <section id="miniMapPanel" class="minimap-panel">
+      <div class="minimap-title">แผนที่ป้อมไพรีพินาศ</div>
+      <canvas id="miniMap" width="220" height="220"></canvas>
+      <div class="minimap-legend">
+        <span><i class="legend-player"></i>ผู้เล่น</span>
+        <span><i class="legend-teacher"></i>ครู</span>
+        <span><i class="legend-photo"></i>ภาพจริง</span>
+      </div>
+    </section>
+
+    <section class="evidence-card">
+      <div>📷 จุดภาพจริง</div>
+      <b><span id="photoFoundCount">0</span> / 3</b>
+    </section>
+    <section class="knowledge-card">
+      <div>📚 จุดความรู้</div>
+      <b><span id="bookReadCount">0</span> / 1</b>
+    </section>
+    <section class="exam-status-card">
+      <div>📝 แบบทดสอบ</div>
+      <b id="examHudStatus">ยังไม่ผ่าน</b>
+    </section>
+
+    <button id="menuButton" class="menu-button">← กลับเมนู</button>
+    <div id="interactionPrompt" class="interaction hidden">กด <b>E</b> เพื่อโต้ตอบ</div>
+  </div>
+
+  <section id="dialogModal" class="modal hidden">
+    <div class="dialog-card">
+      <div class="portrait">ครู</div>
+      <div class="dialog-content">
+        <div class="speaker">ครูประจำด่าน</div>
+        <p id="dialogText"></p>
+        <div class="dialog-actions">
+          <button id="dialogPrimary" class="gold-button">รับภารกิจ</button>
+          <button id="dialogClose" class="dark-button">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="infoModal" class="modal hidden">
+    <div class="info-card">
+      <button id="closeInfo" class="close-button">×</button>
+      <div class="kicker">บันทึกนักสำรวจ</div>
+      <h2>ปืนใหญ่และการป้องกันค่าย</h2>
+      <p>ปืนใหญ่เป็นส่วนหนึ่งของระบบป้องกันค่าย โดยจัดวางตามแนวกำแพงเพื่อเฝ้าระวังและรับมือภัยคุกคามที่อาจเข้ามาทางเส้นทางสำคัญ</p>
+      <button id="openQuiz" class="gold-button">ทำคำถามประจำด่าน</button>
+    </div>
+  </section>
+
+  <section id="quizModal" class="modal hidden">
+    <div class="exam-card">
+      <button id="closeQuiz" class="close-button">×</button>
+      <div class="exam-header">
+        <div>
+          <div class="kicker">แบบทดสอบปลดล็อกด่าน</div>
+          <h2>ป้อมไพรีพินาศ</h2>
+        </div>
+        <div id="examProgress" class="exam-progress">ข้อ 1 / 3</div>
+      </div>
+      <div class="exam-rule">เกณฑ์ผ่าน 70% · ต้องอ่านสมุดความรู้และดูภาพจริงครบก่อนสอบ</div>
+      <h3 id="examQuestion"></h3>
+      <div id="examAnswers" class="exam-answers"></div>
+      <div id="examFeedback" class="exam-feedback hidden"></div>
+      <div class="exam-actions">
+        <button id="examNext" class="gold-button" disabled>ยืนยันคำตอบ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="completeModal" class="modal hidden">
+    <div class="complete-card">
+      <div class="trophy">🏆</div>
+      <div class="kicker">ผ่านด่านแล้ว</div>
+      <h2>นักสำรวจป้อมไพรีพินาศ</h2>
+      <p>คุณสำรวจสถานที่สำคัญและตอบคำถามประจำด่านสำเร็จ</p>
+      <div class="final-score">คะแนนด่านนี้ <b id="finalScore">0</b></div>
+      <button id="backToMain" class="gold-button">กลับหน้าเมนู</button>
+      <button id="exploreMore" class="dark-button">สำรวจต่อ</button>
+    </div>
+  </section>
+
+
+  <section id="photoModal" class="modal hidden">
+    <div class="photo-card">
+      <button id="closePhoto" class="close-button">×</button>
+      <div class="kicker">ภาพสถานที่จริง</div>
+      <h2 id="photoTitle">ป้อมไพรีพินาศ</h2>
+      <img id="photoImage" src="" alt="ภาพสถานที่จริงป้อมไพรีพินาศ">
+      <p id="photoDescription"></p>
+      <div class="photo-note">ภาพนี้ใช้ประกอบการเรียนรู้และเปรียบเทียบกับฉากจำลองภายในเกม</div>
+    </div>
+  </section>
+
+
+  <section id="bookModal" class="modal hidden">
+    <div class="book-shell">
+      <button id="closeBook" class="close-button">×</button>
+      <div class="book-topbar">
+        <span>📖 จุดความรู้</span>
+        <b id="bookProgress">หน้า 1 / 6</b>
+      </div>
+      <div class="open-book">
+        <article class="book-page book-left">
+          <div class="book-emblem">จันท์ผ่านกาล</div>
+          <h2 id="bookHeading">ป้อมไพรีพินาศ</h2>
+          <div class="book-divider"></div>
+          <p id="bookBody"></p>
+        </article>
+        <article class="book-page book-right">
+          <div class="book-illustration">
+            <div class="mini-fort">
+              <span class="mini-wall"></span>
+              <span class="mini-gate"></span>
+              <span class="mini-tower"></span>
+            </div>
+          </div>
+          <div class="book-fact-title">บันทึกนักสำรวจ</div>
+          <p id="bookTip">อ่านข้อมูลให้ครบทุกหน้าเพื่อรับคะแนนความรู้</p>
+          <div id="bookReadStatus" class="book-read-status">ยังอ่านไม่ครบ</div>
+        </article>
+      </div>
+      <div class="book-controls">
+        <button id="bookPrev" class="dark-button">← ก่อนหน้า</button>
+        <button id="bookNext" class="gold-button">หน้าถัดไป →</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="mobileControls" class="mobile-controls hidden">
+    <div id="joystickZone" class="joystick-zone" aria-label="จอยเดิน">
+      <div class="joystick-base">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+      <span>เดิน</span>
+    </div>
+
+    <div id="lookZone" class="look-zone" aria-label="ลากเพื่อหมุนกล้อง">
+      <span>ลากเพื่อหมุนกล้อง</span>
+    </div>
+
+    <div class="mobile-actions">
+      <button id="mobileRun" class="mobile-action run-action">วิ่ง</button>
+      <button id="mobileJump" class="mobile-action jump-action">⤒</button>
+      <button id="mobileAction" class="mobile-action interact-action">E</button>
+    </div>
+  </div>
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="../../shared/landmark-sign.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

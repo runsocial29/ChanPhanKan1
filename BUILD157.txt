@@ -1,0 +1,1 @@
+Build 157: rebuilt all six walking fruit visuals. Durian now uses five distinct lobes, front grooves and spikes. Safe navigation from Build 156 retained.

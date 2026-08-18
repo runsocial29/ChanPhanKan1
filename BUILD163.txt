@@ -1,0 +1,1 @@
+Build 163 Final Bow Geometry: removed blocky fletching; longer slim held arrow; arrowhead visibly beyond bow; retained 15-unit projectile system.

@@ -1,0 +1,13 @@
+{
+  "stageId": 1,
+  "slug": "noen-wong",
+  "landmarkSign": {
+    "title": "ค่ายเนินวง",
+    "subtitle": "โบราณสถานสำคัญ · รัชกาลที่ 3",
+    "style": "large-laterite-stone",
+    "visibleFromDistance": true,
+    "mobileOptimized": true,
+    "orientation": "front-facing-player",
+    "rotationOffsetDegrees": 180
+  }
+}

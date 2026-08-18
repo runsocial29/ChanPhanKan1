@@ -1,0 +1,1179 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap');
+:root{--gold:#f4b52d;--gold2:#ffe08b;--navy:#071626;--panel:rgba(5,18,31,.92);--line:rgba(244,181,45,.7)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Prompt,sans-serif;background:#07131f}
+button{font:inherit;cursor:pointer}
+#gameCanvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+.hidden{display:none!important}
+.overlay,.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(2,8,15,.76);backdrop-filter:blur(8px)}
+.loading-card,.intro-card,.info-card,.quiz-card,.complete-card{width:min(680px,94vw);border:2px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#081a2d,#0e2c43);color:white;padding:30px;text-align:center;box-shadow:0 30px 90px #000b}
+.loading-card .crest{width:88px;height:88px;margin:auto;display:grid;place-items:center;border:3px solid var(--gold);border-radius:50%;color:var(--gold2);font-size:38px;font-weight:800}
+.kicker{font-size:12px;color:var(--gold2);font-weight:800;letter-spacing:1.2px}
+.loading-card h1,.intro-card h1{margin:6px 0;color:#fff}
+.loading-bar{height:10px;background:#18344a;border-radius:20px;overflow:hidden;margin-top:22px}.loading-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e79813,#ffe07a);animation:load 1.5s forwards}@keyframes load{to{width:100%}}
+.control-hints{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0}.control-hints span{padding:10px;border:1px solid #ffffff22;border-radius:10px;background:#0b2236}.control-hints b{color:var(--gold2)}
+.gold-button,.dark-button{border-radius:12px;padding:11px 20px;font-weight:700}.gold-button{border:1px solid #ffe18a;background:linear-gradient(#ffd05a,#c47a08);color:#1b1304}.dark-button{border:1px solid #6d8497;background:#12283a;color:white}
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none}
+.mission-card,.player-card,.score-card,.menu-button,.interaction{position:absolute;border:1px solid var(--line);background:var(--panel);color:white;border-radius:14px;box-shadow:0 12px 30px #0008}
+.mission-card{left:16px;top:16px;width:min(390px,calc(100vw - 32px));padding:14px}.mission-kicker{color:var(--gold2);font-size:11px;font-weight:700}.mission-progress{height:6px;background:#203648;border-radius:9px;margin-top:10px;overflow:hidden}.mission-progress span{display:block;height:100%;width:0;background:#49d17f;transition:.3s}
+.player-card{left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:9px 12px}.avatar{width:42px;height:42px;border-radius:8px;background:#e6ab78;color:#13202a;display:grid;place-items:center;font-weight:800}.player-card small{display:block;color:#bfd1dd}
+.score-card{right:16px;top:16px;padding:13px 17px}.score-card b{color:var(--gold2);font-size:20px}
+.menu-button{right:16px;bottom:16px;padding:10px 14px;pointer-events:auto}
+.interaction{left:50%;bottom:84px;transform:translateX(-50%);padding:10px 16px;color:#fff}
+.dialog-card{width:min(760px,95vw);display:grid;grid-template-columns:110px 1fr;gap:18px;border:2px solid var(--line);border-radius:22px;background:#081a2df5;color:white;padding:22px}.portrait{height:110px;border-radius:15px;background:#b59358;display:grid;place-items:center;font-size:27px;font-weight:800}.speaker{color:var(--gold2);font-weight:700}.dialog-content p{line-height:1.7}.dialog-actions{display:flex;gap:8px}
+.close-button{position:absolute;right:18px;top:15px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#183044;color:white;font-size:24px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.answers button{padding:13px;border-radius:11px;border:1px solid #ffffff2c;background:#14324a;color:white}.answers button:hover{border-color:var(--gold2)}
+.trophy{font-size:62px}.final-score{margin:18px 0;padding:14px;border-radius:12px;background:#10283b}.final-score b{font-size:28px;color:var(--gold2)}
+.toast{position:fixed;z-index:50;left:50%;bottom:25px;transform:translateX(-50%);padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:#071a2b;color:white}
+.mobile-controls{position:fixed;z-index:15;inset:0;pointer-events:none}.dpad{position:absolute;left:18px;bottom:85px;pointer-events:auto}.dpad button,#mobileAction{width:58px;height:58px;border-radius:15px;border:1px solid #ffffff55;background:#082039cc;color:white;font-size:23px}.dpad>button{display:block;margin:auto}.dpad div{display:flex;gap:7px;margin-top:7px}#mobileAction{position:absolute;right:22px;bottom:105px;pointer-events:auto;border-color:var(--gold);color:var(--gold2);font-weight:800}
+@media(max-width:650px){.control-hints,.answers{grid-template-columns:1fr}.dialog-card{grid-template-columns:1fr}.portrait{height:70px}.mission-card{font-size:12px}.player-card{display:none}}
+
+.photo-card{
+  position:relative;
+  width:min(820px,95vw);
+  max-height:92vh;
+  overflow:auto;
+  border:2px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(145deg,#081a2d,#0e2c43);
+  color:white;
+  padding:26px;
+  text-align:center;
+  box-shadow:0 30px 90px #000c;
+}
+.photo-card h2{margin:5px 0 16px;color:var(--gold2)}
+.photo-card img{
+  display:block;
+  width:100%;
+  max-height:60vh;
+  object-fit:contain;
+  border-radius:14px;
+  border:1px solid #ffffff30;
+  background:#02080e;
+}
+.photo-card p{line-height:1.7;color:#e2edf5}
+.photo-note{
+  margin-top:12px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:#0b2236;
+  color:#bcd0de;
+  font-size:11px;
+}
+
+/* Build 018 — Mobile First controls */
+.mobile-controls{
+  position:fixed;
+  inset:0;
+  z-index:18;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+.joystick-zone{
+  position:absolute;
+  left:18px;
+  bottom:22px;
+  width:150px;
+  height:160px;
+  pointer-events:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+}
+.joystick-base{
+  position:relative;
+  width:122px;
+  height:122px;
+  border-radius:50%;
+  border:2px solid rgba(255,224,139,.62);
+  background:radial-gradient(circle,rgba(12,40,65,.5),rgba(3,15,27,.78));
+  box-shadow:inset 0 0 24px rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.35);
+}
+.joystick-knob{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:58px;
+  height:58px;
+  margin:-29px 0 0 -29px;
+  border-radius:50%;
+  background:linear-gradient(#55b9ff,#176eb4);
+  border:2px solid #dff3ff;
+  box-shadow:0 7px 18px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.35);
+  transform:translate(0,0);
+}
+.joystick-zone>span,.look-zone>span{
+  color:#d7e8f4;
+  font-size:10px;
+  text-shadow:0 2px 4px #000;
+}
+.look-zone{
+  position:absolute;
+  right:0;
+  top:0;
+  width:55%;
+  height:72%;
+  pointer-events:auto;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:8px;
+  background:linear-gradient(90deg,transparent,rgba(14,40,63,.03));
+}
+.mobile-actions{
+  position:absolute;
+  right:18px;
+  bottom:24px;
+  display:grid;
+  grid-template-columns:64px 64px;
+  grid-template-rows:58px 68px;
+  gap:10px;
+  pointer-events:auto;
+}
+.mobile-action{
+  border-radius:18px;
+  border:2px solid rgba(255,224,139,.72);
+  color:white;
+  font-weight:800;
+  background:linear-gradient(#174a73,#09243b);
+  box-shadow:0 9px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.run-action{grid-column:1;grid-row:1;font-size:11px}
+.jump-action{grid-column:2;grid-row:1;font-size:24px}
+.interact-action{
+  grid-column:2;
+  grid-row:2;
+  font-size:27px;
+  color:#ffdf76;
+  background:linear-gradient(#8c6419,#4c3305);
+}
+.mobile-action:active,.joystick-knob.active{filter:brightness(1.25);transform:scale(.96)}
+.orientation-notice{
+  position:fixed;inset:0;z-index:1000;display:none;place-items:center;
+  background:#061321;color:white;text-align:center;padding:30px;font-family:Prompt,sans-serif
+}
+.orientation-notice div{max-width:320px}
+.orientation-notice b{display:block;color:#ffe08b;font-size:23px;margin-bottom:8px}
+
+@media(max-width:900px){
+  .mission-card{width:min(340px,calc(100vw - 130px));font-size:11px}
+  .score-card{padding:10px 13px}
+  .menu-button{bottom:auto;top:74px;right:12px;font-size:10px;padding:8px 10px}
+  .interaction{bottom:25px;max-width:52%;font-size:11px;text-align:center}
+  .dialog-card{width:min(680px,94vw);grid-template-columns:78px 1fr;padding:16px}
+  .portrait{height:78px;font-size:19px}
+}
+@media(max-width:680px){
+  .mission-card{left:8px;top:8px;width:58vw;padding:10px}
+  .score-card{right:8px;top:8px}
+  .menu-button{top:60px;right:8px}
+  .joystick-zone{left:4px;bottom:5px;transform:scale(.86);transform-origin:left bottom}
+  .mobile-actions{right:8px;bottom:9px;transform:scale(.9);transform-origin:right bottom}
+  .look-zone{width:52%;height:65%}
+  .photo-card,.intro-card,.info-card,.quiz-card,.complete-card{padding:18px}
+}
+@media(orientation:portrait) and (max-width:900px){
+  body:after{
+    content:"กรุณาหมุนอุปกรณ์เป็นแนวนอน เพื่อเล่นเกมได้สะดวก";
+    position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+    padding:30px;text-align:center;background:#071626;color:#ffe08b;
+    font:700 21px Prompt,sans-serif;
+  }
+}
+
+/* Build 019 — Professional HUD and minimap */
+.minimap-panel{
+  position:absolute;
+  right:16px;
+  bottom:76px;
+  width:190px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(5,18,31,.90);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+  pointer-events:none;
+}
+.minimap-title{
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:6px;
+}
+#miniMap{
+  width:100%;
+  aspect-ratio:1;
+  display:block;
+  border-radius:50%;
+  border:2px solid rgba(255,224,139,.58);
+  background:#102e25;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.42);
+}
+.minimap-legend{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin-top:6px;
+  color:#c8dae7;
+  font-size:7px;
+}
+.minimap-legend span{display:flex;align-items:center;gap:3px}
+.minimap-legend i{display:inline-block;width:7px;height:7px;border-radius:50%}
+.legend-player{background:#ffd332}
+.legend-teacher{background:#52d88c}
+.legend-photo{background:#4db9ff}
+.evidence-card{
+  position:absolute;
+  right:16px;
+  top:82px;
+  min-width:122px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(5,18,31,.90);
+  color:white;
+  padding:9px 12px;
+  font-size:10px;
+  text-align:center;
+}
+.evidence-card b{
+  display:block;
+  margin-top:3px;
+  color:var(--gold2);
+  font-size:17px;
+}
+@media(max-width:900px){
+  .minimap-panel{width:145px;right:8px;bottom:83px;padding:7px}
+  .minimap-title{font-size:8px}
+  .minimap-legend{display:none}
+  .evidence-card{right:8px;top:100px;min-width:95px;font-size:8px;padding:7px}
+  .evidence-card b{font-size:14px}
+}
+@media(max-width:680px){
+  .minimap-panel{width:112px;bottom:92px}
+  .evidence-card{top:88px}
+}
+
+.knowledge-card{
+  position:absolute;
+  right:148px;
+  top:82px;
+  min-width:122px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(5,18,31,.90);
+  color:white;
+  padding:9px 12px;
+  font-size:10px;
+  text-align:center;
+}
+.knowledge-card b{display:block;margin-top:3px;color:#8ee6a9;font-size:17px}
+.book-shell{
+  position:relative;
+  width:min(980px,96vw);
+  max-height:94vh;
+  overflow:auto;
+  border:3px solid #c4902a;
+  border-radius:24px;
+  background:linear-gradient(145deg,#533718,#25180d);
+  padding:22px;
+  box-shadow:0 34px 100px #000d,inset 0 0 0 3px rgba(255,224,139,.12);
+}
+.book-topbar{display:flex;justify-content:space-between;color:#ffe09a;font-size:12px;padding:0 45px 12px 5px}
+.open-book{display:grid;grid-template-columns:1fr 1fr;min-height:430px;filter:drop-shadow(0 12px 25px #0008)}
+.book-page{
+  position:relative;
+  padding:34px 38px;
+  color:#382612;
+  background:
+    repeating-linear-gradient(0deg,rgba(95,66,34,.035) 0 1px,transparent 1px 28px),
+    linear-gradient(90deg,#efe0ba,#fff4d3);
+}
+.book-left{border-radius:14px 0 0 14px;box-shadow:inset -18px 0 26px rgba(82,50,18,.16)}
+.book-right{border-radius:0 14px 14px 0;box-shadow:inset 18px 0 26px rgba(82,50,18,.16)}
+.book-left:after,.book-right:before{content:"";position:absolute;top:0;bottom:0;width:2px;background:rgba(82,50,18,.22)}
+.book-left:after{right:0}.book-right:before{left:0}
+.book-emblem{text-align:center;font-size:11px;color:#8a5b1d;letter-spacing:2px}
+.book-page h2{text-align:center;font-size:28px;margin:12px 0;color:#57360f}
+.book-divider{height:2px;background:linear-gradient(90deg,transparent,#a8782c,transparent);margin-bottom:22px}
+.book-page p{font-size:16px;line-height:1.9;text-align:left}
+.book-illustration{height:210px;display:grid;place-items:center}
+.mini-fort{position:relative;width:240px;height:140px}
+.mini-wall{position:absolute;left:0;right:0;bottom:0;height:55px;background:#806c55;clip-path:polygon(0 20%,8% 20%,8% 0,18% 0,18% 20%,31% 20%,31% 0,42% 0,42% 20%,58% 20%,58% 0,69% 0,69% 20%,82% 20%,82% 0,92% 0,92% 20%,100% 20%,100% 100%,0 100%)}
+.mini-gate{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:72px;height:82px;background:#66513d;clip-path:polygon(0 100%,0 22%,18% 22%,18% 0,82% 0,82% 22%,100% 22%,100% 100%,70% 100%,70% 55%,30% 55%,30% 100%)}
+.mini-tower{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:64px;height:55px;background:#7b644a;clip-path:polygon(0 100%,0 25%,15% 25%,15% 0,85% 0,85% 25%,100% 25%,100% 100%)}
+.book-fact-title{font-size:18px;font-weight:800;color:#674513;margin-top:8px}
+.book-read-status{margin-top:20px;padding:10px;border:1px solid #9f7a3d;border-radius:10px;text-align:center;color:#7d5420;background:rgba(255,255,255,.22)}
+.book-read-status.complete{color:#1b682f;border-color:#4e9e60;background:rgba(111,206,130,.18)}
+.book-controls{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+@media(max-width:900px){
+  .knowledge-card{right:110px;top:100px;min-width:96px;font-size:8px;padding:7px}
+  .knowledge-card b{font-size:14px}
+  .open-book{min-height:360px}
+  .book-page{padding:24px}
+  .book-page p{font-size:13px}
+}
+@media(max-width:680px){
+  .knowledge-card{top:142px;right:8px}
+  .open-book{grid-template-columns:1fr}
+  .book-right{display:none}
+  .book-left{border-radius:14px}
+  .book-shell{padding:14px}
+}
+
+.exam-status-card{
+  position:absolute;right:280px;top:82px;min-width:132px;
+  border:1px solid var(--line);border-radius:12px;
+  background:rgba(5,18,31,.90);color:white;padding:9px 12px;
+  font-size:10px;text-align:center
+}
+.exam-status-card b{display:block;margin-top:3px;color:#ffdb75;font-size:12px}
+.exam-status-card.passed b{color:#6fe09a}
+.exam-card{
+  position:relative;width:min(790px,95vw);max-height:94vh;overflow:auto;
+  border:2px solid var(--line);border-radius:22px;
+  background:linear-gradient(145deg,#081a2d,#0e2c43);color:white;
+  padding:28px;box-shadow:0 30px 90px #000c
+}
+.exam-header{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.exam-header h2{margin:4px 0;color:var(--gold2);font-size:30px}
+.exam-progress{padding:8px 12px;border:1px solid #ffffff2a;border-radius:10px;background:#0a2238;color:#dbeeff;font-weight:700}
+.exam-rule{padding:10px 12px;border-radius:10px;background:#112b3f;color:#bcd1df;font-size:11px;margin:10px 0 20px}
+.exam-card h3{font-size:21px;line-height:1.55;margin:12px 0 18px}
+.exam-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exam-answer{
+  min-height:62px;padding:12px 14px;border:1px solid #ffffff2b;border-radius:12px;
+  background:#123049;color:white;text-align:left;transition:.16s
+}
+.exam-answer:hover{border-color:#ffe08b;transform:translateY(-2px)}
+.exam-answer.selected{border-color:#ffd15b;background:#624714;box-shadow:0 0 18px #ffc93b35}
+.exam-answer.correct{border-color:#67db94;background:#195d3c}
+.exam-answer.wrong{border-color:#ee7b7b;background:#622c2c}
+.exam-feedback{margin-top:14px;padding:11px 13px;border-radius:10px;background:#0b2236;color:#dcecf6}
+.exam-actions{display:flex;justify-content:flex-end;margin-top:17px}
+.exam-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){
+  .exam-status-card{right:213px;top:100px;min-width:105px;padding:7px;font-size:8px}
+  .exam-status-card b{font-size:10px}
+}
+@media(max-width:680px){
+  .exam-status-card{right:8px;top:194px}
+  .exam-card{padding:18px}
+  .exam-answers{grid-template-columns:1fr}
+  .exam-card h3{font-size:17px}
+}
+
+/* BUILD 155 fruit HUD */
+#playerHp110{
+ position:fixed;left:18px;top:92px;width:230px;padding:10px 12px;
+ border:1px solid rgba(236,190,54,.75);border-radius:14px;
+ background:rgba(5,20,31,.90);color:#fff;font-family:system-ui,sans-serif;
+ z-index:160;pointer-events:none;box-shadow:0 8px 25px rgba(0,0,0,.28)
+}
+.hp110-title{font-size:13px;font-weight:700;margin-bottom:7px;display:flex;justify-content:space-between}
+.hp110-track{height:12px;background:#25394a;border-radius:10px;overflow:hidden}
+#hpFill110{height:100%;width:100%;background:#47d77a;border-radius:10px;transition:width .18s}
+#hpFill110.danger110{background:#ef5350;animation:hpPulse110 .6s infinite alternate}
+@keyframes hpPulse110{to{opacity:.55}}
+.damageFlash110{
+ position:fixed;inset:0;z-index:9998;pointer-events:none;
+ box-shadow:inset 0 0 90px 35px rgba(255,20,20,.78);
+ animation:damageFlash110 .28s ease-out forwards
+}
+@keyframes damageFlash110{to{opacity:0}}
+.damageNumber110{
+ position:fixed;left:50%;top:35%;z-index:9999;pointer-events:none;
+ color:#ff4141;font:900 30px system-ui;text-shadow:0 2px 8px #000;
+ animation:damageNumber110 .85s ease-out forwards
+}
+@keyframes damageNumber110{
+ 0%{opacity:0;transform:translate(-50%,0) scale(.8)}
+ 20%{opacity:1;transform:translate(-50%,-20px) scale(1.15)}
+ 100%{opacity:0;transform:translate(-50%,-80px)}
+}
+#gameOver110{
+ display:none;position:fixed;inset:0;z-index:10000;
+ align-items:center;justify-content:center;background:rgba(2,8,14,.80);
+ font-family:system-ui
+}
+#gameOver110.show110{display:flex}
+.gameOverCard110{
+ width:min(420px,84vw);text-align:center;color:#fff;padding:28px;
+ border:2px solid #d5aa35;border-radius:22px;background:#0b2132;
+ box-shadow:0 18px 55px rgba(0,0,0,.55)
+}
+.gameOverCard110 h2{color:#ffd75a;font-size:30px}
+.skull110{font-size:48px}
+#restartStage110{
+ border:0;border-radius:14px;padding:13px 24px;font-weight:800;
+ font-size:17px;background:#f3c545;color:#14202a
+}
+@media (hover:none) and (pointer:coarse){
+ #playerHp110{left:8px;top:72px;width:180px;padding:7px 9px}
+ .hp110-title{font-size:11px}.hp110-track{height:9px}
+}
+
+/* BUILD 111 — healing feedback */
+.healNumber111{
+ position:fixed;left:50%;top:31%;z-index:9999;pointer-events:none;
+ color:#65ff93;font:900 27px system-ui;text-shadow:0 2px 8px #001b08;
+ animation:heal111 .95s ease-out forwards
+}
+@keyframes heal111{
+ 0%{opacity:0;transform:translate(-50%,10px) scale(.8)}
+ 20%{opacity:1;transform:translate(-50%,-8px) scale(1.12)}
+ 100%{opacity:0;transform:translate(-50%,-70px) scale(1)}
+}
+
+/* BUILD 112 — healing pickup */
+#playerHp110{z-index:160}
+
+
+/* =========================================================
+   BUILD 178 — Exam Focus Mode
+   Hide fruit mission + attack button while the end-of-stage exam is open.
+   ========================================================= */
+body.exam-open178 #tg096HUD,
+body.exam-open178 #tgAttack096{
+  display:none !important;
+}
+
+/* Mobile landscape: compact final exam so Confirm/Next is always reachable.
+   Tablet layout is deliberately unchanged. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #quizModal{
+    align-items:flex-start !important;
+    overflow:auto !important;
+    padding:4px !important;
+  }
+
+  #quizModal .exam-card{
+    width:min(96vw,720px) !important;
+    max-width:96vw !important;
+    max-height:94vh !important;
+    overflow:auto !important;
+    padding:8px 10px !important;
+    border-radius:12px !important;
+    margin:0 auto !important;
+  }
+
+  #quizModal .exam-header{
+    gap:6px !important;
+    align-items:center !important;
+  }
+
+  #quizModal .exam-header h2{
+    font-size:17px !important;
+    margin:2px 0 !important;
+  }
+
+  #quizModal .exam-progress{
+    padding:4px 7px !important;
+    font-size:9px !important;
+  }
+
+  #quizModal .exam-rule{
+    padding:5px 7px !important;
+    margin:5px 0 7px !important;
+    font-size:8px !important;
+    line-height:1.25 !important;
+  }
+
+  #quizModal .exam-card h3,
+  #quizModal #examQuestion{
+    font-size:13px !important;
+    line-height:1.35 !important;
+    margin:5px 0 7px !important;
+  }
+
+  #quizModal .exam-answers{
+    grid-template-columns:1fr 1fr !important;
+    gap:5px !important;
+  }
+
+  #quizModal .exam-answer{
+    min-height:38px !important;
+    padding:6px 8px !important;
+    font-size:10px !important;
+    line-height:1.25 !important;
+    border-radius:8px !important;
+  }
+
+  #quizModal .exam-feedback{
+    margin-top:6px !important;
+    padding:6px 8px !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+  }
+
+  #quizModal .exam-actions{
+    position:sticky !important;
+    bottom:0 !important;
+    z-index:25 !important;
+    margin-top:6px !important;
+    padding:6px 0 2px !important;
+    background:rgba(7,24,39,.97) !important;
+  }
+
+  #quizModal .exam-actions button,
+  #quizModal #examNext{
+    min-height:38px !important;
+    padding:7px 14px !important;
+    font-size:11px !important;
+  }
+}
+
+/* Very short phones */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:430px){
+  #quizModal .exam-card{
+    max-height:92vh !important;
+    padding:6px 8px !important;
+  }
+  #quizModal .exam-rule{display:none !important}
+  #quizModal .exam-card h3,
+  #quizModal #examQuestion{font-size:12px !important}
+  #quizModal .exam-answer{
+    min-height:34px !important;
+    padding:5px 7px !important;
+    font-size:9px !important;
+  }
+  #quizModal .exam-actions button,
+  #quizModal #examNext{
+    min-height:34px !important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 179 — STAGE 1 APPROVED TABLET/MOBILE CONTROL STANDARD
+   Applied to stages 2–5 and 7.
+   ========================================================= */
+html,body,#gameCanvas{
+  touch-action:none !important;
+  overscroll-behavior:none !important;
+}
+.look-zone{
+  pointer-events:none !important;
+  background:transparent !important;
+}
+.look-zone>span{display:none !important;}
+
+@media (pointer:coarse) and (orientation:landscape){
+  #playerHp110{
+    position:fixed !important;
+    left:50% !important;
+    right:auto !important;
+    top:12px !important;
+    bottom:auto !important;
+    transform:translateX(-50%) !important;
+    width:230px !important;
+    padding:8px 11px !important;
+    z-index:170 !important;
+  }
+
+  .mission-card{
+    position:fixed !important;
+    left:16px !important;
+    top:16px !important;
+    right:auto !important;
+    bottom:auto !important;
+    width:310px !important;
+    max-height:none !important;
+    z-index:40 !important;
+  }
+
+  .player-card{
+    position:fixed !important;
+    left:16px !important;
+    top:128px !important;
+    bottom:auto !important;
+    z-index:40 !important;
+  }
+
+  #tg096HUD{
+    position:fixed !important;
+    left:16px !important;
+    top:205px !important;
+    right:auto !important;
+    bottom:auto !important;
+    width:285px !important;
+    max-width:285px !important;
+    z-index:88 !important;
+  }
+
+  #menuButton{
+    position:fixed !important;
+    top:14px !important;
+    right:105px !important;
+    left:auto !important;
+    bottom:auto !important;
+    z-index:175 !important;
+  }
+
+  .score-card{
+    position:fixed !important;
+    top:14px !important;
+    right:16px !important;
+    bottom:auto !important;
+  }
+
+  .minimap-panel{
+    right:18px !important;
+    bottom:198px !important;
+    width:158px !important;
+    padding:8px !important;
+    z-index:25 !important;
+  }
+
+  .mobile-controls{
+    position:fixed !important;
+    inset:0 !important;
+    z-index:90 !important;
+    pointer-events:none !important;
+  }
+
+  .joystick-zone{
+    position:absolute !important;
+    left:18px !important;
+    bottom:18px !important;
+    width:150px !important;
+    height:160px !important;
+    z-index:95 !important;
+    pointer-events:auto !important;
+    touch-action:none !important;
+  }
+
+  .mobile-actions{
+    position:absolute !important;
+    right:18px !important;
+    bottom:18px !important;
+    width:176px !important;
+    height:162px !important;
+    display:block !important;
+    z-index:96 !important;
+    pointer-events:none !important;
+    transform:none !important;
+  }
+  .mobile-actions .mobile-action{
+    pointer-events:auto !important;
+    touch-action:none !important;
+  }
+
+  .interact-action{
+    position:absolute !important;
+    right:92px !important;
+    bottom:92px !important;
+    width:68px !important;
+    height:58px !important;
+    border-radius:18px !important;
+    font-size:23px !important;
+  }
+  .run-action{
+    position:absolute !important;
+    right:92px !important;
+    bottom:5px !important;
+    width:68px !important;
+    height:68px !important;
+    border-radius:50% !important;
+  }
+  .jump-action{
+    position:absolute !important;
+    right:5px !important;
+    bottom:5px !important;
+    width:68px !important;
+    height:68px !important;
+    border-radius:50% !important;
+  }
+
+  .exam-status-card{
+    position:fixed !important;
+    left:calc(50% + 130px) !important;
+    right:auto !important;
+    top:12px !important;
+    bottom:auto !important;
+    min-width:132px !important;
+    width:132px !important;
+    padding:8px 10px !important;
+    z-index:172 !important;
+  }
+}
+
+/* PHONE LANDSCAPE */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #playerHp110{
+    top:6px !important;
+    width:190px !important;
+    padding:5px 8px !important;
+  }
+  .mission-card{
+    left:8px !important;
+    top:8px !important;
+    width:220px !important;
+    padding:8px 10px !important;
+    font-size:10px !important;
+  }
+  .player-card{
+    left:8px !important;
+    top:92px !important;
+    transform:scale(.82) !important;
+    transform-origin:left top !important;
+  }
+  #tg096HUD{
+    left:8px !important;
+    top:148px !important;
+    width:205px !important;
+    max-width:205px !important;
+    padding:8px 9px !important;
+    font-size:10px !important;
+  }
+  #tg096Claim{
+    padding:7px 8px !important;
+    font-size:10px !important;
+  }
+  #menuButton{
+    top:6px !important;
+    right:82px !important;
+    padding:7px 9px !important;
+    font-size:9px !important;
+  }
+  .score-card{
+    top:6px !important;
+    right:7px !important;
+    padding:7px 9px !important;
+  }
+  .minimap-panel{
+    right:8px !important;
+    bottom:134px !important;
+    width:108px !important;
+    padding:5px !important;
+  }
+  .joystick-zone{
+    left:8px !important;
+    bottom:4px !important;
+    transform:scale(.82) !important;
+    transform-origin:left bottom !important;
+  }
+  .mobile-actions{
+    right:7px !important;
+    bottom:5px !important;
+    width:132px !important;
+    height:120px !important;
+  }
+  .interact-action{
+    right:70px !important;
+    bottom:64px !important;
+    width:55px !important;
+    height:46px !important;
+    font-size:18px !important;
+  }
+  .run-action,.jump-action{
+    width:54px !important;
+    height:54px !important;
+  }
+  .run-action{right:70px !important;bottom:2px !important}
+  .jump-action{right:4px !important;bottom:2px !important}
+
+  .exam-status-card{
+    left:calc(50% + 103px) !important;
+    top:6px !important;
+    min-width:104px !important;
+    width:104px !important;
+    padding:5px 7px !important;
+    font-size:8px !important;
+  }
+}
+
+
+.mobile-launch-gate{
+  position:fixed;inset:0;z-index:30000;display:grid;place-items:center;padding:18px;
+  background:linear-gradient(180deg,rgba(4,16,28,.97),rgba(7,31,50,.985));
+  color:white;touch-action:manipulation;
+}
+.mobile-launch-gate.hidden{display:none !important}
+.mobile-launch-card{
+  width:min(92vw,500px);border:2px solid rgba(232,190,76,.86);border-radius:22px;
+  background:rgba(7,26,43,.985);box-shadow:0 24px 80px rgba(0,0,0,.58);
+  padding:25px 20px;text-align:center;
+}
+.mobile-launch-icon{font-size:48px;margin-bottom:4px}
+.mobile-launch-card h2{margin:4px 0 8px;color:#ffe08b;font-size:23px}
+.mobile-launch-card p{margin:0 0 16px;color:#d7e7f2;line-height:1.55}
+.mobile-launch-card small{display:block;margin-top:12px;color:#9fb7c8;line-height:1.45}
+.mobile-launch-button{
+  width:100%;min-height:62px;border:0;border-radius:16px;
+  background:linear-gradient(#f5cf58,#b77a10);color:#1d1505;
+  font-size:18px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+
+
+/* =========================================================
+   BUILD 181 — GLOBAL TOUCH UI STANDARD
+   ========================================================= */
+
+/* During reading/exam: hide fruit mission, attack, and E */
+body.book-modal-open181 #tg096HUD,
+body.book-modal-open181 #tgAttack096,
+body.book-modal-open181 #mobileAction,
+body.exam-modal-open181 #tg096HUD,
+body.exam-modal-open181 #tgAttack096,
+body.exam-modal-open181 #mobileAction{
+  display:none !important;
+}
+
+/* Tablet: keep approved sizes/positions from Stage 1. */
+
+/* PHONE LANDSCAPE ONLY: shrink information UI, NOT movement controls */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  .mission-card{
+    width:200px !important;
+    padding:6px 8px !important;
+    font-size:9px !important;
+    line-height:1.25 !important;
+  }
+  .mission-card b,.mission-card strong{font-size:10px !important}
+  .mission-card button{min-height:28px !important;font-size:9px !important;padding:5px 7px !important}
+
+  .player-card{
+    transform:scale(.72) !important;
+    transform-origin:left top !important;
+  }
+
+  .score-card{
+    padding:5px 7px !important;
+    font-size:9px !important;
+    border-radius:10px !important;
+  }
+
+  #menuButton{
+    padding:5px 7px !important;
+    font-size:8px !important;
+    border-radius:9px !important;
+  }
+
+  #playerHp110{
+    width:170px !important;
+    padding:4px 7px !important;
+    border-radius:10px !important;
+  }
+  #playerHp110 .hp110-title{
+    font-size:9px !important;
+    margin-bottom:4px !important;
+  }
+  #playerHp110 .hp110-track{height:7px !important}
+
+  .exam-status-card{
+    width:90px !important;
+    min-width:90px !important;
+    padding:4px 5px !important;
+    font-size:7px !important;
+  }
+  .exam-status-card b{font-size:8px !important}
+
+  #tg096HUD{
+    width:190px !important;
+    max-width:190px !important;
+    padding:6px 7px !important;
+    font-size:9px !important;
+    line-height:1.25 !important;
+    border-radius:10px !important;
+  }
+  #tg096Claim{
+    padding:6px 7px !important;
+    font-size:9px !important;
+  }
+
+  .knowledge-card,.evidence-card{
+    min-width:82px !important;
+    padding:5px 6px !important;
+    font-size:7px !important;
+    border-radius:9px !important;
+  }
+
+  .minimap-panel{
+    width:98px !important;
+    padding:4px !important;
+  }
+  .minimap-title{font-size:7px !important}
+  .minimap-legend{font-size:5.5px !important;gap:4px !important}
+
+  .interaction{
+    max-width:28% !important;
+    padding:5px 7px !important;
+    font-size:8px !important;
+  }
+
+  /* Do NOT resize these controls */
+  .joystick-zone,
+  .joystick-base,
+  .joystick-knob,
+  .mobile-actions,
+  .mobile-action{
+    /* intentionally no scale override here */
+  }
+}
+
+
+/* =========================================================
+   BUILD 182 — PHONE ENTRY + READING FIT
+   Phone only. Tablet layout is intentionally untouched.
+   ========================================================= */
+
+/* Fullscreen launcher must always fit before entering a stage */
+@media (pointer:coarse) and (max-width:600px){
+  .mobile-launch-gate{
+    padding:8px !important;
+    overflow:auto !important;
+    align-items:center !important;
+  }
+  .mobile-launch-card{
+    width:min(94vw,430px) !important;
+    max-height:92vh !important;
+    overflow:auto !important;
+    padding:12px 14px !important;
+    border-radius:16px !important;
+  }
+  .mobile-launch-icon{font-size:30px !important;margin:0 !important}
+  .mobile-launch-card h2{font-size:18px !important;margin:2px 0 4px !important}
+  .mobile-launch-card p{font-size:11px !important;line-height:1.3 !important;margin:0 0 8px !important}
+  .mobile-launch-card small{font-size:9px !important;line-height:1.25 !important;margin-top:6px !important}
+  .mobile-launch-button,#mobileLaunchButton{
+    min-height:42px !important;
+    padding:7px 10px !important;
+    font-size:13px !important;
+    border-radius:11px !important;
+  }
+}
+
+/* Stage introduction after fullscreen: compact enough to expose ENTER button */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #intro.overlay,.overlay#intro{
+    overflow:auto !important;
+    padding:5px !important;
+    align-items:flex-start !important;
+  }
+  .intro-card,.introcard{
+    width:min(92vw,760px) !important;
+    max-height:94vh !important;
+    overflow:auto !important;
+    padding:9px 14px !important;
+    border-radius:14px !important;
+    margin:auto !important;
+  }
+  .intro-card .kicker,.introcard small{font-size:9px !important}
+  .intro-card h1,.introcard h1{font-size:25px !important;margin:3px 0 5px !important;line-height:1.05 !important}
+  .intro-card p,.introcard p{font-size:10px !important;line-height:1.3 !important;margin:4px auto 7px !important}
+  .control-hints{gap:5px !important;margin:6px 0 !important}
+  .control-hints span{padding:5px 7px !important;font-size:9px !important;min-height:0 !important}
+  #enterGame,#start{
+    min-height:36px !important;
+    padding:7px 16px !important;
+    font-size:12px !important;
+    margin-top:5px !important;
+  }
+
+  /* Knowledge book: one compact page, with Next/Finish always reachable */
+  #bookModal{
+    overflow:auto !important;
+    padding:4px !important;
+    align-items:flex-start !important;
+  }
+  .book-shell{
+    width:min(96vw,760px) !important;
+    height:auto !important;
+    max-height:94vh !important;
+    overflow:auto !important;
+    padding:7px !important;
+    border-width:2px !important;
+    border-radius:12px !important;
+    margin:auto !important;
+  }
+  .book-topbar{font-size:8px !important;padding:0 28px 4px 2px !important}
+  .open-book{
+    display:block !important;
+    min-height:0 !important;
+  }
+  .book-page{
+    padding:8px 11px !important;
+    min-height:0 !important;
+    border-radius:8px !important;
+  }
+  .book-right{display:none !important}
+  .book-left{border-radius:8px !important}
+  .book-emblem{font-size:7px !important;letter-spacing:1px !important}
+  .book-page h2{font-size:16px !important;margin:3px 0 !important}
+  .book-divider{margin-bottom:5px !important}
+  .book-page p{font-size:9px !important;line-height:1.35 !important;margin:4px 0 !important}
+  .book-illustration{height:64px !important}
+  .mini-fort{transform:scale(.45) !important;transform-origin:center center !important}
+  .book-fact-title{font-size:11px !important;margin-top:3px !important}
+  .book-read-status{font-size:8px !important;margin-top:5px !important;padding:4px !important}
+  .book-controls{
+    position:sticky !important;
+    bottom:0 !important;
+    z-index:5 !important;
+    margin-top:5px !important;
+    padding-top:4px !important;
+    gap:6px !important;
+    background:linear-gradient(180deg,transparent,#38240f 30%) !important;
+  }
+  .book-controls button{
+    min-height:32px !important;
+    padding:5px 10px !important;
+    font-size:10px !important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 183 — PHONE HUD NO-OVERLAP STANDARD
+   Applies only to phone landscape. Tablet/iPad unchanged.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+
+  /* Left column */
+  .mission-card{
+    left:8px !important;
+    top:8px !important;
+    width:205px !important;
+    padding:6px 8px !important;
+    z-index:80 !important;
+  }
+
+  .player-card{
+    left:8px !important;
+    top:82px !important;
+    transform:scale(.70) !important;
+    transform-origin:left top !important;
+    z-index:81 !important;
+  }
+
+  /* Fruit mission box: place below name card, but above joystick */
+  #tg096HUD{
+    left:8px !important;
+    top:145px !important;
+    bottom:auto !important;
+    width:205px !important;
+    max-width:205px !important;
+    padding:6px 8px !important;
+    font-size:9px !important;
+    line-height:1.25 !important;
+    z-index:82 !important;
+  }
+
+  /* Right-side knowledge/photo cards: stack vertically, no overlap */
+  .knowledge-card{
+    position:fixed !important;
+    right:10px !important;
+    top:78px !important;
+    width:90px !important;
+    min-width:90px !important;
+    padding:5px 6px !important;
+    font-size:7px !important;
+    z-index:83 !important;
+  }
+  .knowledge-card b{
+    font-size:11px !important;
+  }
+
+  .evidence-card{
+    position:fixed !important;
+    right:10px !important;
+    top:132px !important;
+    width:90px !important;
+    min-width:90px !important;
+    padding:5px 6px !important;
+    font-size:7px !important;
+    z-index:83 !important;
+  }
+  .evidence-card b{
+    font-size:11px !important;
+  }
+
+  /* Minimap below both status cards */
+  .minimap-panel{
+    position:fixed !important;
+    right:10px !important;
+    top:188px !important;
+    bottom:auto !important;
+    width:94px !important;
+    padding:4px !important;
+    z-index:82 !important;
+  }
+
+  /* Combat button: keep clear of map and E */
+  #tgAttack096{
+    right:104px !important;
+    bottom:84px !important;
+    width:78px !important;
+    height:78px !important;
+    font-size:14px !important;
+    z-index:125 !important;
+  }
+
+  /* Interaction E: below attack, not inside it */
+  .interact-action,
+  #mobileAction{
+    right:105px !important;
+    bottom:24px !important;
+    width:56px !important;
+    height:46px !important;
+    font-size:18px !important;
+    z-index:126 !important;
+  }
+
+  /* Run / Jump stay bottom-right */
+  .run-action{
+    right:70px !important;
+    bottom:2px !important;
+  }
+  .jump-action{
+    right:4px !important;
+    bottom:2px !important;
+  }
+
+  /* score/menu remain top-right */
+  #menuButton{
+    right:80px !important;
+    top:6px !important;
+  }
+  .score-card{
+    right:6px !important;
+    top:6px !important;
+  }
+
+  /* Health remains top-center */
+  #playerHp110{
+    left:50% !important;
+    top:6px !important;
+    transform:translateX(-50%) !important;
+  }
+
+  /* Exam status next to health */
+  .exam-status-card{
+    left:calc(50% + 92px) !important;
+    top:6px !important;
+    width:88px !important;
+    min-width:88px !important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 184 — PHONE E BUTTON FINAL POSITION
+   Move E only. All other mobile HUD positions remain Build 183.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  .interact-action,
+  #mobileAction{
+    right:132px !important;
+    bottom:14px !important;
+    width:52px !important;
+    height:44px !important;
+    font-size:17px !important;
+    z-index:126 !important;
+  }
+}

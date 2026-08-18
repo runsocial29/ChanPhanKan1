@@ -1,0 +1,13 @@
+{
+  "stageId": 3,
+  "slug": "khuk-khi-kai",
+  "landmarkSign": {
+    "title": "คุกขี้ไก่",
+    "subtitle": "โบราณสถานสำคัญ · รัชกาลที่ 5",
+    "style": "large-laterite-stone",
+    "visibleFromDistance": true,
+    "mobileOptimized": true,
+    "orientation": "front-facing-player",
+    "rotationOffsetDegrees": 180
+  }
+}

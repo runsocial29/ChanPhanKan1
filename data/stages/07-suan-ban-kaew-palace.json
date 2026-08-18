@@ -1,0 +1,13 @@
+{
+  "stageId": 7,
+  "slug": "suan-ban-kaew-palace",
+  "landmarkSign": {
+    "title": "วังสวนบ้านแก้ว",
+    "subtitle": "โบราณสถานสำคัญ · รัชกาลที่ 7",
+    "style": "large-laterite-stone",
+    "visibleFromDistance": true,
+    "mobileOptimized": true,
+    "orientation": "front-facing-player",
+    "rotationOffsetDegrees": 180
+  }
+}

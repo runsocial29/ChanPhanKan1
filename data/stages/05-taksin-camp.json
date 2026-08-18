@@ -1,0 +1,13 @@
+{
+  "stageId": 5,
+  "slug": "taksin-camp",
+  "landmarkSign": {
+    "title": "ค่ายตากสิน",
+    "subtitle": "โบราณสถานสำคัญ · รัชกาลที่ 5",
+    "style": "large-laterite-stone",
+    "visibleFromDistance": true,
+    "mobileOptimized": true,
+    "orientation": "front-facing-player",
+    "rotationOffsetDegrees": 180
+  }
+}

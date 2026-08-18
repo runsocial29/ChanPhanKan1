@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0d65c7">
+  <title>จันท์ผ่านกาล — Build 112</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main class="app">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="cloud cloud-c"></div>
+      <div class="voxel-ground"></div>
+      <div class="voxel-hill hill-left"></div>
+      <div class="voxel-hill hill-right"></div>
+      <div class="voxel-tree tree-a"></div>
+      <div class="voxel-tree tree-b"></div>
+      <div class="voxel-fort"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="top-actions">
+        <button id="musicBtn" class="round-btn" aria-label="เพลง">♫</button>
+        <button id="soundBtn" class="round-btn" aria-label="เสียง">🔊</button>
+      </div>
+      <div class="top-actions">
+        <button class="square-btn" data-open="howtoModal"><b>?</b><span>วิธีเล่น</span></button>
+        <button class="square-btn" data-open="settingsModal"><b>⚙</b><span>ตั้งค่า</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="emblem" src="assets/images/school-emblem.png" alt="ตราโรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี">
+      <div class="school">โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+      <h1>จันท์ผ่านกาล</h1>
+      <div class="subtitle">ผจญภัยดินแดนประวัติศาสตร์ 3 มิติ</div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="student-panel game-panel">
+        <div class="panel-heading">👤 ข้อมูลนักเรียน</div>
+
+        <div class="field-row">
+          <span class="field-icon">👦</span>
+          <label><span>ชื่อ</span><input id="firstName" maxlength="40" placeholder="กรอกชื่อ"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">👤</span>
+          <label><span>นามสกุล</span><input id="lastName" maxlength="50" placeholder="กรอกนามสกุล"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">123</span>
+          <label><span>เลขที่</span><input id="studentNumber" inputmode="numeric" maxlength="3" placeholder="กรอกเลขที่"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">🏫</span>
+          <label>
+            <span>ห้องเรียน</span>
+            <select id="studentRoom">
+              <option value="">เลือกห้อง</option>
+              <option>ม.3/1</option><option>ม.3/2</option><option>ม.3/3</option><option>ม.3/4</option><option>ม.3/5</option>
+              <option>ม.3/6</option><option>ม.3/7</option><option>ม.3/8</option><option>ม.3/9</option><option>ม.3/10</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="character-select">
+          <div class="character-label">เลือกตัวละคร</div>
+          <div class="character-options">
+            <button id="boyCharacter" type="button" class="character-option selected" data-gender="boy">
+              <div class="mini-character boy-preview">
+                <span class="mini-head"></span>
+                <span class="mini-body"></span>
+                <span class="mini-bottom"></span>
+                <span class="mini-legs"></span>
+              </div>
+              <b>นักเรียนชาย</b>
+              <small>กางเกงสีน้ำตาล</small>
+            </button>
+
+            <button id="girlCharacter" type="button" class="character-option" data-gender="girl">
+              <div class="mini-character girl-preview">
+                <span class="mini-head"></span>
+                <span class="mini-hair-long"></span>
+                <span class="mini-body"></span>
+                <span class="mini-skirt"></span>
+                <span class="mini-legs"></span>
+              </div>
+              <b>นักเรียนหญิง</b>
+              <small>กระโปรงสีน้ำเงิน</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="saveStudentBtn" class="gold-btn full">💾 บันทึกข้อมูล</button>
+        <div id="studentMessage" class="small-note">ข้อมูลจะถูกบันทึกในเครื่องนี้</div>
+
+        <div class="student-avatar">
+          <div class="avatar-head"><span></span><i></i></div>
+          <div class="avatar-body"></div>
+          <p id="welcomeText">ยินดีต้อนรับนักสำรวจรุ่นเยาว์!</p>
+        </div>
+      </aside>
+
+      <section class="main-menu">
+        <button id="startBtn" class="menu-btn gold-menu">
+          <span class="menu-icon">▶</span>
+          <span><b>เริ่มเกม</b><small>ออกเดินทางสู่ด่านแรก</small></span>
+        </button>
+
+        <button id="continueBtn" class="menu-btn blue-menu">
+          <span class="menu-icon">📂</span>
+          <span><b>เล่นต่อ</b><small id="continueInfo">เล่นต่อจากความคืบหน้าเดิม</small></span>
+        </button>
+
+        <button id="chooseStageBtn" class="menu-btn blue-menu" data-open="stageModal">
+          <span class="menu-icon">🗺️</span>
+          <span><b>เลือกด่าน</b><small>เลือกด่านที่ต้องการเล่น</small></span>
+        </button>
+
+        <button id="resultsBtn" class="menu-btn blue-menu" data-open="resultsModal">
+          <span class="menu-icon">🏆</span>
+          <span><b>ผลการเรียน</b><small>ดูคะแนนและความสำเร็จ</small></span>
+        </button>
+
+        <div class="quick-nav">
+          <button data-open="journalModal">📔<span>สมุดบันทึก</span></button>
+          <button data-open="missionModal">🎖️<span>ภารกิจ</span></button>
+          <button data-open="resourceModal">💎<span>แหล่งเรียนรู้</span></button>
+          <button data-open="rewardModal">🎁<span>รางวัล</span></button>
+        </div>
+      </section>
+
+      <aside class="stage-panel game-panel">
+        <div class="stage-title">เลือกด่าน</div>
+        <div id="stageList" class="stage-list"></div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <section class="credit-block">
+        <div class="teacher-avatar" aria-hidden="true">
+          <span class="teacher-hair"></span>
+          <span class="teacher-face"></span>
+          <span class="teacher-uniform"></span>
+        </div>
+        <div class="credit-copy">
+          <div class="credit-label">พัฒนาและจัดทำสื่อโดย</div>
+          <div class="credit-name">ครูนิรันต์ คายเซ่า</div>
+          <div class="credit-department">กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนาและวัฒนธรรม</div>
+          <div class="credit-school">โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+        </div>
+      </section>
+
+      <div class="footer-center">
+        <b>จันท์ผ่านกาล</b>
+        <span>เรียนรู้ประวัติศาสตร์ สนุกไปกับการผจญภัย</span>
+      </div>
+
+      <div class="build-block">
+        <div>Build 112</div>
+        <small>© 2026 ChanPhanKan Game</small>
+        <button id="fullscreenBtn" class="mini-btn" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="stageModal" class="modal hidden">
+      <div class="modal-card wide">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">แผนที่ประวัติศาสตร์จันทบุรี</div>
+        <h2>เลือกด่าน</h2>
+        <div id="stageGrid" class="stage-grid"></div>
+      </div>
+    </section>
+
+    <section id="resultsModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">สรุปผลนักเรียน</div>
+        <h2>ผลการเรียน</h2>
+        <div id="resultContent" class="result-box"></div>
+      </div>
+    </section>
+
+    <section id="howtoModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">คู่มือนักสำรวจ</div>
+        <h2>วิธีเล่น</h2>
+        <div class="howto-grid">
+          <div><kbd>W A S D</kbd><p>เดินตัวละคร</p></div>
+          <div><kbd>ลากเมาส์</kbd><p>หมุนกล้อง</p></div>
+          <div><kbd>E</kbd><p>พูดคุย/โต้ตอบ</p></div>
+          <div><kbd>Shift</kbd><p>วิ่ง</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">ตั้งค่าเกม</div>
+        <h2>การตั้งค่า</h2>
+        <label class="setting-row"><span>เสียงประกอบ</span><input id="soundToggle" type="checkbox" checked></label>
+        <label class="setting-row"><span>ลดภาพเคลื่อนไหว</span><input id="motionToggle" type="checkbox"></label>
+        <button id="settingsFullscreen" class="gold-btn full">เปิดเต็มหน้าจอ</button>
+      </div>
+    </section>
+
+    <section id="missionModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">เป้าหมายหลัก</div>
+        <h2>ภารกิจ</h2>
+        <ol class="mission-list">
+          <li>สำรวจสถานที่ทางประวัติศาสตร์ครบ 7 ด่าน</li>
+          <li>ค้นหาหลักฐานและตอบคำถามประจำด่าน</li>
+          <li>สะสมคะแนนและปลดล็อกด่านถัดไป</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="resourceModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">สาระการเรียนรู้</div>
+        <h2>แหล่งเรียนรู้</h2>
+        <div class="resource-list">
+          <div>รัชกาลที่ 3 — ค่ายเนินวง, ป้อมไพรีพินาศ</div>
+          <div>รัชกาลที่ 5 — คุกขี้ไก่, ตึกแดง, ค่ายตากสิน</div>
+          <div>รัชกาลที่ 6 — โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+          <div>รัชกาลที่ 7 — วังสวนบ้านแก้ว</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journalModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">บันทึกนักสำรวจ</div>
+        <h2>สมุดบันทึก</h2>
+        <p>ข้อมูล หลักฐาน และความรู้ที่ค้นพบในแต่ละด่านจะปรากฏที่นี่ใน Build ถัดไป</p>
+      </div>
+    </section>
+
+    <section id="rewardModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">ความสำเร็จ</div>
+        <h2>รางวัล</h2>
+        <p>ผ่านด่านและตอบคำถามเพื่อรับตรานักสำรวจประวัติศาสตร์</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

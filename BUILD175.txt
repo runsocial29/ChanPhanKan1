@@ -1,0 +1,1 @@
+Build 175 — restored phone-only fullscreen landscape launcher in Stage 1; iPad Build 174 UI unchanged.

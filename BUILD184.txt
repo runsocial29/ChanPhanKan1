@@ -1,0 +1,6 @@
+Build 184 — E Button Final + Stage 7 Tablet Restore
+- Mobile stages 1–5 and 7: moved ONLY the E button further left so it no longer overlaps Run.
+- All other mobile HUD positions from Build 183 remain unchanged.
+- Stage 7 tablet/iPad: explicitly restored approved tablet layout, preventing phone layout from being applied.
+- Stage 1–6 tablet layouts unchanged.
+- Stage 6 school model/assets untouched.

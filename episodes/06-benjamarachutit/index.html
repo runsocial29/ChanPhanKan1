@@ -1,0 +1,16 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>จันท์ผ่านกาล — ด่าน 6 เบญจมราชูทิศ</title><link rel="stylesheet" href="css/game.css"></head><body>
+<div id="mobileLaunchGate" class="mobile-launch-gate hidden">
+  <div class="mobile-launch-card">
+    <div class="mobile-launch-icon">📱</div>
+    <h2>เล่นเกมบนมือถือ</h2>
+    <p>กดเพื่อเข้าโหมดเต็มจอแนวนอน</p>
+    <button id="mobileLaunchButton">▶ เล่นแบบเต็มจอแนวนอน</button>
+    <small>หากเครื่องไม่หมุนอัตโนมัติ ให้หมุนมือถือเป็นแนวนอนหลังจากกดปุ่ม</small>
+  </div>
+</div>
+<div id="game"></div><div id="hud"><a class="back" href="../../index.html">← กลับเมนู</a><div class="mission"><b>⏳ ภารกิจ : ความทรงจำที่หายไป</b><span id="missionText">ตามหาหลักฐาน 4 ชิ้น เพื่อฟื้นเส้นเวลา พ.ศ. 2454</span><div class="progress"><i></i></div></div><div class="stats"><b>ด่าน 6</b><span>📜 หลักฐาน <strong id="count">0 / 4</strong></span><span>⭐ <strong id="score">0</strong></span></div></div>
+<div id="era">พ.ศ. ๒๔๕๔ • โรงเรียนเบญจมราชูทิศ มณฑลจันทบุรี</div><div id="tip">WASD เดิน • ลากเมาส์หมุนกล้อง • E ตรวจสอบหลักฐาน</div><div id="mobile"><div id="joy"><i></i></div><button id="eBtn">E<small>สำรวจ</small></button></div><div id="toast"></div>
+<div id="modal" class="hidden"><div class="card"><button id="close">×</button><div class="year" id="year"></div><h2 id="title"></h2><img id="photo"><p id="text"></p><div id="quiz"></div></div></div>
+<div id="intro"><div id="timeflash"></div><div class="portal"></div><div class="introcard"><small>จันท์ผ่านกาล • TIME PORTAL</small><h1>ความทรงจำ<br><em>เบญจมราชูทิศ</em></h1><div class="timeline"><span>พ.ศ. ๒๕๖๙</span><b>⟶</b><span>พ.ศ. ๒๔๕๔</span></div><p>ประวัติศาสตร์ของโรงเรียนกำลังเลือนหายจากเส้นเวลา คุณต้องย้อนกลับไปยังจุดเริ่มต้น ตามหาหลักฐาน 4 ชิ้น และประกอบ “ความทรงจำของเบญจมราชูทิศ” ให้สมบูรณ์</p><button id="start">เปิดประตูย้อนเวลา</button></div></div>
+<div id="finale" class="hidden"><div class="finalcard"><div class="seal">✓</div><small>TIME LINE RESTORED</small><h1>ประวัติศาสตร์ได้รับการฟื้นคืนแล้ว</h1><p>คุณรวบรวมหลักฐานครบทั้ง 4 ชิ้น และนำความทรงจำของโรงเรียนเบญจมราชูทิศกลับคืนสู่เส้นเวลา</p><div class="finalscore">⭐ 100 / 100</div><button id="finalClose">กลับไปสำรวจโรงเรียน</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="js/game.js"></script></body></html>

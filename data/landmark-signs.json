@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "slug": "noen-wong",
+    "name": "ค่ายเนินวง",
+    "era": "รัชกาลที่ 3"
+  },
+  {
+    "id": 2,
+    "slug": "phairi-phinat",
+    "name": "ป้อมไพรีพินาศ",
+    "era": "รัชกาลที่ 3"
+  },
+  {
+    "id": 3,
+    "slug": "khuk-khi-kai",
+    "name": "คุกขี้ไก่",
+    "era": "รัชกาลที่ 5"
+  },
+  {
+    "id": 4,
+    "slug": "tuek-daeng",
+    "name": "ตึกแดง",
+    "era": "รัชกาลที่ 5"
+  },
+  {
+    "id": 5,
+    "slug": "taksin-camp",
+    "name": "ค่ายตากสิน",
+    "era": "รัชกาลที่ 5"
+  },
+  {
+    "id": 6,
+    "slug": "luang-rajamaitri-house",
+    "name": "บ้านหลวงราชไมตรี",
+    "era": "รัชกาลที่ 6"
+  },
+  {
+    "id": 7,
+    "slug": "suan-ban-kaew-palace",
+    "name": "วังสวนบ้านแก้ว",
+    "era": "รัชกาลที่ 7"
+  }
+]

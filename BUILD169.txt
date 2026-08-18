@@ -1,0 +1,8 @@
+Build 169 — Stage 1 Tablet UI + Tree Collision Fix
+- เอาต้นไม้แนวกำแพงปืนใหญ่ที่ยังซ้อนกำแพงออก
+- แก้ duplicate id mobileAction (ปุ่ม E ซ้ำใน HTML)
+- Tablet landscape: ย้าย minimap ขึ้นเหนือชุดปุ่มควบคุม
+- แยกปุ่ม E ออกจากปุ่มวิ่ง/กระโดด ไม่ให้ซ้อนกัน
+- ปรับ interaction hint ไม่ให้ทับ minimap/ปุ่ม
+- ไม่เปลี่ยนตำแหน่งแนวปืนใหญ่ Build 167
+- ไม่เปลี่ยนระบบเลือกอาวุธ
